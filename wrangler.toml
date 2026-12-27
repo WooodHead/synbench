@@ -1,0 +1,26 @@
+name = "synbench"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/share/*", "/zh/share/*"]
+
+[env.prod]
+name = "synbench"
+routes = [
+  { pattern = "synbench.windseed.app/*", zone_name = "windseed.app" }
+]
+
+[env.prod.vars]
+WINDSEED_ACCOUNT_ORIGIN = "https://windseed.app"
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "synbench-db"
+database_id = "c6d32128-9307-4e94-aad0-c87cb6821439"
+
+[[env.prod.services]]
+binding = "WINDSEED_AUTH"
+service = "windseed-app"
